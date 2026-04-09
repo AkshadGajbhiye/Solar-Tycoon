@@ -1,0 +1,27 @@
+{
+  "name": "solar-tycoon-multiplayer",
+  "version": "1.0.0",
+  "description": "XIOM Solar Tycoon - Multiplayer Solar System Design Game",
+  "author": "Your Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/solar-tycoon"
+  },
+  "keywords": [
+    "game",
+    "solar",
+    "education",
+    "multiplayer",
+    "tycoon"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "devDependencies": {}
+}

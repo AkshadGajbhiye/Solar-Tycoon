@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="description" content="XIOM Solar Tycoon - Multiplayer Solar System Design Game">
+<meta name="theme-color" content="#0D1117">
+<title>XIOM Solar Tycoon — Multiplayer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>☀️</text></svg>">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-icon">☀️</div>
+    <div>
+      <div class="topbar-title">XIOM Solar Tycoon</div>
+      <div class="topbar-sub" id="topbar-sub">Build Your Solar Business</div>
+    </div>
+  </div>
+  <div class="topbar-right" id="topbar-right">
+    <div class="sync-indicator" id="sync-status"></div>
+    <button class="btn btn-sm" onclick="APP.goBack()">← Back</button>
+  </div>
+</div>
+
+<div class="main" id="main-content">
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div style="max-width:600px;margin:3rem auto;text-align:center">
+      <div class="hero-badge">🌐 LIVE MULTIPLAYER</div>
+      <div style="font-size:64px;margin-bottom:1rem;filter:drop-shadow(0 0 20px rgba(240,165,0,.4))">☀️</div>
+      <h1 style="font-size:32px;margin-bottom:.75rem;background:linear-gradient(135deg,#F0A500,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Build Your Solar Business</h1>
+      <p style="font-size:16px;max-width:440px;margin:0 auto 2rem;color:var(--text2)">Design solar systems within budget, then survive the Chaos Card! All teams play live from their devices.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem">
+        <button class="btn btn-primary btn-lg" onclick="APP.gotoScreen('screen-facilitator-gate')">🎮 Facilitator Setup</button>
+        <button class="btn btn-lg" onclick="APP.gotoScreen('screen-team-gate')">🏷️ I'm a Team — Play</button>
+      </div>
+      <div class="card" style="text-align:left">
+        <div class="phase-label">How It Works</div>
+        <div style="display:grid;gap:10px;margin-top:.75rem">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-solar" style="flex-shrink:0">1</span><span style="font-size:13px;color:var(--text)"><strong>Facilitator</strong> sets up teams with PINs</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-blue" style="flex-shrink:0">2</span><span style="font-size:13px;color:var(--text)"><strong>Teams</strong> enter PIN and build systems</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-green" style="flex-shrink:0">3</span><span style="font-size:13px;color:var(--text)"><strong>Results</strong> revealed on leaderboard</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACILITATOR PASSWORD GATE -->
+  <div class="screen" id="screen-facilitator-gate">
+    <div class="gate-wrap">
+      <div class="gate-box">
+        <div style="font-size:40px;margin-bottom:.5rem">🔐</div>
+        <h2>Facilitator Access</h2>
+        <p style="font-size:13px;margin-top:.25rem;color:var(--text2)">Enter facilitator password to manage the game</p>
+        <input type="password" id="fac-pass-input" placeholder="Enter Password"
+          style="margin-top:1.25rem;text-align:center;letter-spacing:2px"
+          onkeydown="if(event.key==='Enter')APP.checkFacilitatorPassword()"/>
+        <div style="margin-top:1rem;display:flex;gap:10px;justify-content:center">
+          <button class="btn btn-primary" onclick="APP.checkFacilitatorPassword()">Enter →</button>
+          <button class="btn" onclick="APP.gotoScreen('screen-home')">← Back</button>
+        </div>
+        <div id="fac-pass-error" class="gate-error"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div class="screen" id="screen-setup">
+    <div style="max-width:700px;margin:0 auto">
+      <div style="margin-bottom:1.5rem">
+        <div class="phase-label">Facilitator Setup</div>
+        <h1>Configure Teams</h1>
+        <p>Add teams, assign site conditions, set PINs. Once launched, teams join via link.</p>
+      </div>
+
+      <div class="card" style="border-color:var(--amber);background:var(--amber-bg)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">⚡</span>
+          <div>
+            <h3 style="color:var(--amber-text);margin-bottom:2px">Live Multiplayer Mode</h3>
+            <p style="font-size:13px;color:var(--amber-text)">After launching, share the link with all teams. Each enters their PIN and plays independently.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+          <h3 style="margin:0">Teams</h3>
+          <button class="btn btn-sm btn-primary" onclick="APP.addTeam()">+ Add Team</button>
+        </div>
+        <div id="team-setup-list"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px">⚙️ Game Options</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:4px">Timer per round (minutes, 0 = no timer)</label>
+            <input type="number" id="opt-timer" value="5" min="0" max="60" style="width:100%"/>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:4px">Show Best Pick hints</label>
+            <select id="opt-hints">
+              <option value="1" selected>Yes — show ⭐ Best Pick</option>
+              <option value="0">No — hide hints (harder)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:.5rem;flex-wrap:wrap">
+        <button class="btn" onclick="APP.gotoScreen('screen-home')">← Back</button>
+        <button class="btn btn-primary" id="launch-btn" onclick="APP.launchGame()">🚀 Launch Game →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACILITATOR LOBBY -->
+  <div class="screen" id="screen-lobby">
+    <div style="max-width:820px;margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="phase-label">Facilitator Dashboard — <span class="live-dot"></span>LIVE</div>
+          <h1 style="margin:0">Team Progress</h1>
+          <p id="lobby-status">Waiting for teams to play…</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="APP.loadAndRefreshLobby()">🔄 Refresh</button>
+          <button class="btn btn-green" id="reveal-btn" onclick="APP.revealResults()" disabled>🔓 Reveal Results</button>
+        </div>
+      </div>
+
+      <!-- SHARE LINK CARD -->
+      <div class="card" style="border-color:var(--blue);background:var(--blue-bg);margin-bottom:1.25rem" id="share-link-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px">
+            <h3 style="color:var(--blue-text);margin-bottom:4px">🔗 Team Join Link</h3>
+            <p style="font-size:13px;color:var(--blue-text);margin-bottom:10px">Share this link with all teams. They open it, enter their PIN, and start playing.</p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div id="share-url-box" style="flex:1;min-width:180px;background:rgba(0,0,0,.3);border:1px solid rgba(88,166,255,.3);border-radius:var(--radius);padding:8px 12px;font-size:12px;font-family:monospace;color:var(--blue-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Loading…</div>
+              <button class="btn btn-sm" style="border-color:var(--blue);color:var(--blue-text);background:rgba(88,166,255,.1)" onclick="APP.copyShareLink()" id="copy-link-btn">📋 Copy</button>
+            </div>
+          </div>
+          <div style="text-align:center;flex-shrink:0">
+            <div id="share-qr" style="width:96px;height:96px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px">
+              <canvas id="qr-canvas" width="88" height="88"></canvas>
+            </div>
+            <div style="font-size:10px;color:var(--blue-text);margin-top:4px">Scan to join</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-tracker" id="team-tracker"></div>
+
+      <div class="card" style="background:var(--amber-bg);border-color:var(--amber)">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <div>
+            <h3 style="color:var(--amber-text);margin-bottom:4px">🔑 Facilitator Reveal PIN</h3>
+            <p style="font-size:13px;color:var(--amber-text)">Use to unlock final leaderboard: <strong id="fac-pin-display" style="font-size:20px;font-family:'Syne',sans-serif;margin-left:6px">—</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem">
+        <button class="btn btn-sm btn-red" onclick="APP.resetGame()">🗑️ Reset / New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM GATE -->
+  <div class="screen" id="screen-team-gate">
+    <div class="gate-wrap">
+      <div class="gate-box">
+        <div style="font-size:40px;margin-bottom:.5rem">🔒</div>
+        <h2>Enter Your Team PIN</h2>
+        <p style="font-size:13px;margin-top:.25rem;color:var(--text2)">Ask your facilitator for your team's 4-digit PIN.</p>
+        <div class="gate-dots" id="gate-dots">
+          <div class="gate-dot" id="gd0"></div>
+          <div class="gate-dot" id="gd1"></div>
+          <div class="gate-dot" id="gd2"></div>
+          <div class="gate-dot" id="gd3"></div>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.pinPress('1')">1</button>
+          <button class="pin-btn" onclick="APP.pinPress('2')">2</button>
+          <button class="pin-btn" onclick="APP.pinPress('3')">3</button>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.pinPress('4')">4</button>
+          <button class="pin-btn" onclick="APP.pinPress('5')">5</button>
+          <button class="pin-btn" onclick="APP.pinPress('6')">6</button>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.pinPress('7')">7</button>
+          <button class="pin-btn" onclick="APP.pinPress('8')">8</button>
+          <button class="pin-btn" onclick="APP.pinPress('9')">9</button>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.pinClear()" style="font-size:13px">CLR</button>
+          <button class="pin-btn" onclick="APP.pinPress('0')">0</button>
+          <button class="pin-btn" onclick="APP.pinBack()" style="font-size:13px">⌫</button>
+        </div>
+        <div class="gate-error" id="gate-error"></div>
+        <div style="margin-top:1rem;display:flex;gap:8px;justify-content:center">
+          <button class="btn" onclick="APP.gotoScreen('screen-home')">← Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM BUILDER -->
+  <div class="screen" id="screen-builder">
+    <div id="builder-content"></div>
+  </div>
+
+  <!-- CHAOS SCREEN -->
+  <div class="screen" id="screen-chaos">
+    <div style="max-width:580px;margin:2rem auto">
+      <div style="text-align:center;margin-bottom:1.5rem">
+        <div style="font-size:56px;margin-bottom:.5rem;animation:pop .4s ease">⚡</div>
+        <h1 style="background:linear-gradient(135deg,#F0A500,#FF6B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Chaos Card!</h1>
+        <p id="chaos-team-label" style="font-size:15px;color:var(--text2)">Your build is locked in. Face the chaos!</p>
+      </div>
+      <div id="chaos-card-display"></div>
+      <div id="chaos-result-display" style="display:none"></div>
+      <div id="chaos-action-area" style="text-align:center;margin-top:1.5rem"></div>
+    </div>
+  </div>
+
+  <!-- TEAM DONE -->
+  <div class="screen" id="screen-team-done">
+    <div style="max-width:520px;margin:3rem auto;text-align:center">
+      <div style="font-size:64px;margin-bottom:1rem;filter:drop-shadow(0 0 20px rgba(63,185,80,.4))">✅</div>
+      <h1>Build Submitted!</h1>
+      <p style="font-size:15px;margin:.75rem 0 2rem;color:var(--text2)">Your system is sealed. Wait for the facilitator to reveal scores.</p>
+      <div class="card" id="team-done-summary"></div>
+      <div id="waiting-indicator" style="margin-top:1.5rem">
+        <div class="sync-indicator" style="justify-content:center;font-size:13px">
+          <span class="live-dot"></span> Waiting for other teams…
+        </div>
+        <p style="font-size:12px;color:var(--text3);margin-top:.5rem">This page will auto-update when results are revealed.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVEAL GATE -->
+  <div class="screen" id="screen-reveal-gate">
+    <div class="gate-wrap">
+      <div class="gate-box">
+        <div style="font-size:40px;margin-bottom:.5rem">🔓</div>
+        <h2>Facilitator PIN</h2>
+        <p style="font-size:13px;margin-top:.25rem;color:var(--text2)">Enter facilitator PIN to reveal all scores.</p>
+        <div class="gate-dots" id="reveal-dots">
+          <div class="gate-dot" id="rd0"></div>
+          <div class="gate-dot" id="rd1"></div>
+          <div class="gate-dot" id="rd2"></div>
+          <div class="gate-dot" id="rd3"></div>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.revealPinPress('1')">1</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('2')">2</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('3')">3</button>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.revealPinPress('4')">4</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('5')">5</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('6')">6</button>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.revealPinPress('7')">7</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('8')">8</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('9')">9</button>
+        </div>
+        <div class="gate-pin-row">
+          <button class="pin-btn" onclick="APP.revealPinClear()" style="font-size:13px">CLR</button>
+          <button class="pin-btn" onclick="APP.revealPinPress('0')">0</button>
+          <button class="pin-btn" onclick="APP.revealPinBack()" style="font-size:13px">⌫</button>
+        </div>
+        <div class="gate-error" id="reveal-error"></div>
+        <div style="margin-top:1rem"><button class="btn" onclick="APP.gotoScreen('screen-lobby')">← Back</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div style="max-width:780px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="font-size:56px;margin-bottom:.5rem;filter:drop-shadow(0 0 20px rgba(240,165,0,.5))">🏆</div>
+        <h1 style="font-size:32px;background:linear-gradient(135deg,#F0A500,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Final Leaderboard</h1>
+        <p style="color:var(--text2)">All teams have submitted. The Solar Tycoon champion is revealed!</p>
+      </div>
+
+      <div class="card" style="margin-bottom:2rem;border-color:var(--solar);background:linear-gradient(135deg,rgba(240,165,0,.06),rgba(255,107,0,.04))">
+        <div class="phase-label" style="color:var(--solar-text);margin-bottom:1rem">📊 Score Leaderboard</div>
+        <div id="leaderboard-chart" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+
+      <div id="results-body"></div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="APP.resetGame()">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="game.js"></script>
+<noscript><div style="color:red;padding:2rem;text-align:center;font-weight:bold">This game requires JavaScript to be enabled!</div></noscript>
+</body>
+</html>
